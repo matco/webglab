@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8"/>
+		<meta name="description" content="A sandbox webapp to experiments with the basics of WebGL"/>
+		<title>Webglab</title>
+		<link href="index.css" rel="stylesheet" type="text/css" title="default"/>
+		<link rel="icon" href="favicon.svg" type="image/svg+xml"/>
+		<link href="https://fonts.googleapis.com/css?family=Open+Sans:400" rel="stylesheet"/>
+		<script type="module" src="index.js"></script>
+	</head>
+	<body>
+		<aside>
+			<form id="configuration">
+				<h2>Structure</h2>
+				<h3>Model</h3>
+				<div id="models" class="choices"></div>
+
+				<h3>Dimension</h3>
+				<p class="selector">
+					<input
+						name="dimension"
+						type="range"
+						min="0"
+						max="2"
+						step="0.05"
+						list="dimension_marks"
+						value="1"
+					/>
+					<output id="dimension_value"></output>
+				</p>
+				<datalist id="dimension_marks">
+					<option value="0" label="0"></option>
+					<option value="0.5" label="0.5"></option>
+					<option value="1" label="1"></option>
+					<option value="1.5" label="1.5"></option>
+					<option value="2" label="2"></option>
+				</datalist>
+
+				<h3>Position</h3>
+				<p class="selector">
+					<label for="x_position">X</label>
+					<input
+						id="x_position"
+						name="x_position"
+						type="range"
+						min="-2"
+						max="2"
+						step="0.05"
+						list="position_marks"
+						value="0"
+					/>
+					<output id="x_position_value"></output>
+				</p>
+				<p class="selector">
+					<label for="y_position">Y</label>
+					<input
+						id="y_position"
+						name="y_position"
+						type="range"
+						min="-2"
+						max="2"
+						step="0.05"
+						list="position_marks"
+						value="0"
+					/>
+					<output id="y_position_value"></output>
+				</p>
+				<p class="selector">
+					<label for="z_position">Z</label>
+					<input
+						id="z_position"
+						name="z_position"
+						type="range"
+						min="-2"
+						max="2"
+						step="0.05"
+						list="position_marks"
+						value="0"
+					/>
+					<output id="z_position_value"></output>
+				</p>
+				<datalist id="position_marks">
+					<option value="-2" label="-2"></option>
+					<option value="-1.5" label="-1.5"></option>
+					<option value="-1" label="-1"></option>
+					<option value="-0.5" label="-0.5"></option>
+					<option value="0" label="0"></option>
+					<option value="0.5" label="0.5"></option>
+					<option value="1" label="1"></option>
+					<option value="1.5" label="1.5"></option>
+					<option value="2" label="2"></option>
+				</datalist>
+
+				<h3>Rotation</h3>
+				<p class="selector">
+					<label for="x_rotation">X</label>
+					<input
+						id="x_rotation"
+						name="x_rotation"
+						type="range"
+						min="-180"
+						max="180"
+						step="5"
+						list="rotation_marks"
+						value="0"
+					/>
+					<output id="x_rotation_value"></output>°
+				</p>
+				<p class="selector">
+					<label for="y_rotation">Y</label>
+					<input
+						id="y_rotation"
+						name="y_rotation"
+						type="range"
+						min="-180"
+						max="180"
+						step="5"
+						list="rotation_marks"
+						value="0"
+					/>
+					<output id="y_rotation_value"></output>°
+				</p>
+				<p class="selector">
+					<label for="z_rotation">Z</label>
+					<input
+						id="z_rotation"
+						name="z_rotation"
+						type="range"
+						min="-180"
+						max="180"
+						step="5"
+						list="rotation_marks"
+						value="0"
+					/>
+					<output id="z_rotation_value"></output>°
+				</p>
+				<datalist id="rotation_marks">
+					<option value="-180" label="-180"></option>
+					<option value="-135" label="-135"></option>
+					<option value="-90" label="-90"></option>
+					<option value="-45" label="-45"></option>
+					<option value="0" label="0"></option>
+					<option value="45" label="45"></option>
+					<option value="90" label="90"></option>
+					<option value="135" label="135"></option>
+					<option value="180" label="180"></option>
+				</datalist>
+
+				<h3>Filling</h3>
+				<div id="filling" class="choices"></div>
+
+				<h3>Color</h3>
+				<div id="colors" class="choices"></div>
+
+				<h3>Texture</h3>
+				<div id="textures" class="choices"></div>
+
+				<h2>Rendering</h2>
+				<h3>Primitive</h3>
+				<div id="primitives" class="choices"></div>
+
+				<h3>Effect</h3>
+				<div id="effects" class="choices"></div>
+
+				<h2>Camera</h2>
+				<h3 title="Update the camera's rotation according to the direction of the z-axis">Rotation</h3>
+				<div id="rotations" class="choices"></div>
+
+				<h3 title="When enabled, the structure will be rotated over time">Animation</h3>
+				<p>
+					<label>
+						<input name="animation" type="checkbox"/>Enabled
+					</label>
+				</p>
+
+				<h3 title="When enabled, the scene is moved away to the back on the z-axis by the offset value">Perspective</h3>
+				<p>
+					<label>
+						<input name="perspective" type="checkbox"/>Enabled
+					</label>
+				</p>
+				<p class="selector">
+					<label for="offset" class="long" title="Offset the scene alongside the z-axis to enable the perspective">Z-offset</label>
+					<input
+						id="offset"
+						name="offset"
+						type="range"
+						min="1"
+						max="10"
+						step="1"
+						list="offset_marks"
+						value="2"
+					/>
+					<output id="offset_value"></output>
+				</p>
+				<datalist id="offset_marks">
+					<option value="1" label="1"></option>
+					<option value="2" label="2"></option>
+					<option value="3" label="3"></option>
+					<option value="4" label="4"></option>
+					<option value="5" label="5"></option>
+					<option value="6" label="6"></option>
+					<option value="7" label="7"></option>
+					<option value="8" label="8"></option>
+					<option value="9" label="9"></option>
+					<option value="10" label="10"></option>
+				</datalist>
+				<p class="selector">
+					<label for="fov" class="long" title="Field of view">FOV</label>
+					<input
+						id="fov"
+						name="fov"
+						type="range"
+						min="1"
+						max="179"
+						step="1"
+						list="fov_marks"
+						value="120"
+					/>
+					<output id="fov_value"></output>°
+				</p>
+				<datalist id="fov_marks">
+					<option value="1" label="1"></option>
+					<option value="30" label="30"></option>
+					<option value="60" label="60"></option>
+					<option value="90" label="90"></option>
+					<option value="120" label="120"></option>
+					<option value="150" label="150"></option>
+					<option value="179" label="179"></option>
+				</datalist>
+				<p class="selector">
+					<label for="near" class="long" title="The nearest distance used in the calculation of the perspective">Z-near</label>
+					<input
+						id="near"
+						name="near"
+						type="range"
+						min="0.5"
+						max="1.5"
+						step="0.5"
+						list="near_marks"
+						value="1"
+					/>
+					<output id="near_value"></output>
+				</p>
+				<datalist id="near_marks">
+					<option value="0.5" label="0.5"></option>
+					<option value="1" label="1"></option>
+					<option value="1.5" label="1.5"></option>
+				</datalist>
+				<p class="selector">
+					<label for="far" class="long" title="The farthest distance used in the calculation of the perspective">Z-far</label>
+					<input
+						id="far"
+						name="far"
+						type="range"
+						min="2"
+						max="10"
+						step="1"
+						list="far_marks"
+						value="10"
+					/>
+					<output id="far_value"></output>
+				</p>
+				<datalist id="far_marks">
+					<option value="2" label="2"></option>
+					<option value="3" label="3"></option>
+					<option value="4" label="4"></option>
+					<option value="5" label="5"></option>
+					<option value="6" label="6"></option>
+					<option value="7" label="7"></option>
+					<option value="8" label="8"></option>
+					<option value="9" label="9"></option>
+					<option value="10" label="10"></option>
+				</datalist>
+				<h2>Debug</h2>
+				<label>
+					<input name="debug" type="checkbox"/>
+					Enabled
+				</label>
+				<p class="hint">
+					<span id="debug_axes"></span>
+				</p>
+
+				<h2>Help</h2>
+				<p class="hint">Click and drag with the left mouse button to rotate the scene.</p>
+				<p class="hint">When perspective is enabled, use the mouse wheel to adjust the field of view (FOV).</p>
+				<p>
+					<button id="reset" type="button">Reset configuration</button>
+				</p>
+			</form>
+		</aside>
+		<main>
+			<canvas></canvas>
+
+			<table id="debug_panel">
+				<tbody>
+					<tr>
+						<td>FPS</td>
+						<td id="debug_fps"></td>
+					</tr>
+					<tr>
+						<td>FOV</td>
+						<td id="debug_fov"></td>
+					</tr>
+					<tr>
+						<td>Rotation matrix</td>
+						<td id="debug_rotation"></td>
+					</tr>
+				</tbody>
+				<tbody id="debug_attributes"></tbody>
+			</table>
+		</main>
+		<dialog id="error"></dialog>
+	</body>
+</html>

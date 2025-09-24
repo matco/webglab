@@ -1,0 +1,39 @@
+{
+	"name": "@matco/webglab",
+	"description": "A sandbox webapp to experiments with the basics of WebGL",
+	"version": "1.0.0",
+	"scripts": {
+		"start": "http-server -a 127.0.0.1 -c-1",
+		"lint": "eslint .",
+		"tsc-check": "tsc --noEmit",
+		"test": "mocha"
+	},
+	"type": "module",
+	"keywords": [],
+	"author": {
+		"name": "Matthieu Corageoud",
+		"email": "matthieu.corageoud@gmail.com"
+	},
+	"files": [
+		"src"
+	],
+	"license": "Unlicense",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/matco/webglab.git"
+	},
+	"devDependencies": {
+		"@eslint/js": "^9.36.0",
+		"@html-eslint/eslint-plugin": "^0.46.2",
+		"@html-eslint/parser": "^0.46.2",
+		"@stylistic/eslint-plugin": "^5.4.0",
+		"@types/mocha": "^10.0.10",
+		"@types/node": "^24.5.2",
+		"eslint": "^9.36.0",
+		"eslint-plugin-jsdoc": "^60.3.0",
+		"globals": "^16.4.0",
+		"http-server": "^14.1.1",
+		"mocha": "^11.7.2",
+		"typescript": "^5.9.2"
+	}
+}
